@@ -34,9 +34,9 @@ export default function (eleventyConfig) {
   );
 
   // Keep private and internal files out of the published site. Without this Eleventy renders
-  // every .md file it finds, including drafts in "working folder" and the READMEs.
+  // every .md file it finds, including drafts in "working-folder" and the READMEs.
   // (Globs are case sensitive, hence both spellings of README.)
-  eleventyConfig.ignores.add("working folder/**");
+  eleventyConfig.ignores.add("working-folder/**"); // [claude-cleanup] was "working folder/**" (space), which matched nothing, so drafts were being published
   eleventyConfig.ignores.add("**/README.md");
   eleventyConfig.ignores.add("**/readme.md");
 
@@ -48,7 +48,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("sitemap.xml");
   // Per-page stylesheets and media. These are limited to the public folders ON PURPOSE:
   // `ignores` above only affects templates, not passthrough copies, so a catch-all glob like
-  // "**/assets/**" would publish private files from "working folder/assets/" (PDFs, recordings).
+  // "**/assets/**" would publish private files from "working-folder/assets/" (PDFs, recordings).
   const MEDIA = "{css,vtt,mov,mp4,webp,jpg,png,svg}";
   eleventyConfig.addPassthroughCopy(`template-*/**/*.${MEDIA}`);
   eleventyConfig.addPassthroughCopy("template-*/assets/**");
